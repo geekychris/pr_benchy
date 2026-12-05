@@ -59,6 +59,10 @@ DB_URL=jdbc:postgresql://localhost:5432/prbotbenchmark  # default
 DB_USER=prbotbenchmark                                   # default
 DB_PASSWORD=prbotbenchmark                               # default
 WORKSPACE_BASE_PATH=~/.pr-bot-benchmark/workspaces      # default
+API_USERNAME=admin          # HTTP Basic user for /api (default admin)
+API_PASSWORD=change-me      # HTTP Basic password; if unset a random one is logged at startup
+BIND_ADDRESS=127.0.0.1      # default loopback; 0.0.0.0 only with API_PASSWORD set
+# app.github.webhook-secret must be set or incoming webhooks are rejected
 ```
 
 ## Architecture

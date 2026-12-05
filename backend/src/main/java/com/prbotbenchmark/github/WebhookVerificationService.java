@@ -18,7 +18,7 @@ import java.util.HexFormat;
  *
  * Requires app.github.webhook-secret to be set in application configuration
  * (matches the webhook secret configured in the GitHub App settings).
- * If left blank, signature verification is skipped with a one-time warning.
+ * If left blank, all webhooks are rejected.
  */
 @Slf4j
 @Service
@@ -35,8 +35,8 @@ public class WebhookVerificationService {
     @PostConstruct
     void init() {
         if (webhookSecret == null || webhookSecret.isBlank()) {
-            log.warn("app.github.webhook-secret is not configured — GitHub webhook signature verification is DISABLED. " +
-                    "Set this property to the webhook secret from your GitHub App settings to enable verification.");
+            log.warn("app.github.webhook-secret is not configured — GitHub webhook webhooks will be REJECTED. " +
+                    "Set this property to the webhook secret from your GitHub App settings to accept them.");
             warningLogged = true;
         }
     }
@@ -46,15 +46,16 @@ public class WebhookVerificationService {
      *
      * @param payload         the raw request body as a UTF-8 string
      * @param signatureHeader the value of the X-Hub-Signature-256 header (format: "sha256={hex}")
-     * @return true if the signature is valid (or if webhook verification is disabled)
+     * @return true if the signature is valid (false if no secret is configured)
      */
     public boolean verify(String payload, String signatureHeader) {
         if (webhookSecret == null || webhookSecret.isBlank()) {
             if (!warningLogged) {
-                log.warn("app.github.webhook-secret is not configured — skipping signature verification.");
+                log.warn("app.github.webhook-secret is not configured — rejecting webhook.");
                 warningLogged = true;
             }
-            return true;
+            // Fail closed: the webhook endpoint is unauthenticated apart from this signature.
+            return false;
         }
 
         if (signatureHeader == null || !signatureHeader.startsWith(SIGNATURE_PREFIX)) {
