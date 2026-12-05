@@ -19,8 +19,16 @@ spring:
 
 server:
   port: ${PORT:8080}
+  # Loopback only by default; set BIND_ADDRESS=0.0.0.0 to expose (only with API_PASSWORD set).
+  address: ${BIND_ADDRESS:127.0.0.1}
 
 app:
+  security:
+    # HTTP Basic credentials for every /api endpoint (except the HMAC-verified
+    # GitHub webhook). If API_PASSWORD is empty a random password is generated
+    # at startup and logged once.
+    username: ${API_USERNAME:admin}
+    password: ${API_PASSWORD:}
   github:
     app-id: ${GITHUB_APP_ID:}
     private-key-path: ${GITHUB_APP_PRIVATE_KEY_PATH:}

@@ -8,6 +8,10 @@ export default defineConfig({
       '/api': {
         target: 'http://localhost:8080',
         changeOrigin: true,
+        // Backend requires HTTP Basic auth; set API_USERNAME/API_PASSWORD when running `npm run dev`.
+        auth: process.env.API_PASSWORD
+          ? `${process.env.API_USERNAME ?? 'admin'}:${process.env.API_PASSWORD}`
+          : undefined,
       },
     },
   },
