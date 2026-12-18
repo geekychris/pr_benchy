@@ -1,18 +1,8 @@
 # Jenkins pr-check build for pr_benchy.
-# Checks: backend compile + unit/WebMvc tests (no Postgres needed), frontend
-# strict type-check (tsc) and production bundle (vite build).
+# Checks (in order, any failure fails the build):
+#   1. backend: ./gradlew test build (Java 21; unit and WebMvc tests, no Postgres needed)
+#   2. frontend: npm ci, then npm run build (tsc strict type-check + vite production bundle)
 # Not checked: frontend unit tests (none exist), Postgres/Flyway, docker, deploy.
 stack: generic
-tools:
-  java: "21"
-  node: "20"
-steps:
-  - name: backend-test-build
-    dir: backend
-    run: ./gradlew --no-daemon test build
-  - name: frontend-install
-    dir: frontend
-    run: npm ci
-  - name: frontend-build
-    dir: frontend
-    run: npm run build
+commands:
+  verify: cd backend && ./gradlew --no-daemon test build && cd ../frontend && npm ci && npm run build
