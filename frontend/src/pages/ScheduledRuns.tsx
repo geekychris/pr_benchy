@@ -2,10 +2,10 @@ import { useState } from 'react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import {
   Card, Table, Button, Space, Typography, Tag, Modal, Form, Input, Select,
-  InputNumber, Switch, message, Popconfirm, Tooltip, Slider,
+  Switch, message, Popconfirm, Slider,
 } from 'antd'
 import {
-  PlusOutlined, EditOutlined, DeleteOutlined, PlayCircleOutlined, PauseCircleOutlined
+  PlusOutlined, EditOutlined, DeleteOutlined, PlayCircleOutlined
 } from '@ant-design/icons'
 import {
   getScheduledRuns, createScheduledRun, updateScheduledRun, deleteScheduledRun,
@@ -37,7 +37,7 @@ export default function ScheduledRuns() {
   })
 
   const { data: bots = [] } = useQuery({ queryKey: ['bots'], queryFn: getBots })
-  const { data: suites = [] } = useQuery({ queryKey: ['suites'], queryFn: getSuites })
+  const { data: suites = [] } = useQuery({ queryKey: ['suites'], queryFn: () => getSuites() })
 
   const createMutation = useMutation({
     mutationFn: createScheduledRun,
@@ -81,7 +81,7 @@ export default function ScheduledRuns() {
 
   const handleSubmit = (values: CreateScheduledRunRequest & { suiteId: number }) => {
     if (editing) {
-      updateMutation.mutate({ id: editing.id, data: values as Partial<ScheduledRun> })
+      updateMutation.mutate({ id: editing.id, data: values as unknown as Partial<ScheduledRun> })
     } else {
       createMutation.mutate(values)
     }

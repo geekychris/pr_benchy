@@ -28,7 +28,7 @@ import {
   ResponsiveContainer,
 } from 'recharts'
 import { getRunReport, getComparisonReport, getRuns, getSignificance } from '../api/endpoints'
-import type { BotStats, BotComparison } from '../api/types'
+import type { BotComparison } from '../api/types'
 
 const { Title, Text } = Typography
 

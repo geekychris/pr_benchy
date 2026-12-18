@@ -21,7 +21,6 @@ import {
   Statistic,
 } from 'antd'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
-import dayjs from 'dayjs'
 import {
   getRuns,
   getSuites,

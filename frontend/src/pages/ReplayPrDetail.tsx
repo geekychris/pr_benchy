@@ -84,7 +84,7 @@ function GradingForm({ comment, existingGrading, onSaved }: GradingFormProps) {
     notes?: string
   }) => {
     if (existingGrading) {
-      updateMutation.mutate({ id: existingGrading.id, data: values })
+      updateMutation.mutate({ id: existingGrading.id, data: values as Partial<Grading> })
     } else {
       createMutation.mutate({
         commentId: comment.id,
