@@ -15,7 +15,6 @@ import {
 import {
   CheckCircleOutlined,
   CloseCircleOutlined,
-  LoadingOutlined,
 } from '@ant-design/icons'
 import { useQuery } from '@tanstack/react-query'
 import { getSetupStatus, getSetupInstructions, getSetupInstallations } from '../api/endpoints'
